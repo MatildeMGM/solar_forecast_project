@@ -339,7 +339,7 @@ def _interval_values(forecast, first_hour, last_hour):
     subset = subset.copy()
     subset.index.name = "valid_time"
     subset.columns.name = "lead_time_h"
-    values = subset.stack(dropna=True)
+    values = subset.stack().dropna()
     values.index.names = ["valid_time", "lead_time_h"]
     return values
 
